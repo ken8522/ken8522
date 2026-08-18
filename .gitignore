@@ -1,0 +1,13 @@
+# OS / editor cruft
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Personal exports — your logged data should not be committed
+nutritrack-backup-*.json
+diary-*.csv
+measurements-*.csv
+workouts-*.csv

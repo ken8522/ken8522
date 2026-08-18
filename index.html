@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriTrack Pro</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">🥗 NutriTrack <span class="pro-badge">PRO</span></div>
+    <nav class="tabs" id="mainTabs">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="diary">Diary</button>
+      <button class="tab" data-tab="nutrition">Nutrition</button>
+      <button class="tab" data-tab="exercise">Exercise</button>
+      <button class="tab" data-tab="progress">Progress</button>
+      <button class="tab" data-tab="insights">Insights</button>
+      <button class="tab" data-tab="foods">Foods</button>
+      <button class="tab" data-tab="fasting">Fasting</button>
+      <button class="tab" data-tab="goals">Goals</button>
+      <button class="tab" data-tab="settings">Settings</button>
+      <button class="tab" data-tab="instructions">Instructions</button>
+    </nav>
+  </div>
+</header>
+
+<div class="date-bar" id="dateBar">
+  <div class="date-bar-inner">
+    <button id="prevDay" class="icon-btn" title="Previous day">&#9664;</button>
+    <div class="date-center">
+      <div id="dateLabel" class="date-label">Today</div>
+      <button id="todayBtn" class="link-btn">Jump to today</button>
+    </div>
+    <button id="nextDay" class="icon-btn" title="Next day">&#9654;</button>
+  </div>
+</div>
+
+<main id="main"></main>
+
+<!-- ===== Food search sheet ===== -->
+<div id="foodSheet" class="sheet-overlay" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="foodSheetTitle">Add Food</h3>
+      <button class="icon-btn sheet-close" data-close="foodSheet">&times;</button>
+    </div>
+    <div class="search-row">
+      <input type="search" id="foodSearch" placeholder="Search foods, brands or recipes…" autocomplete="off">
+      <button id="scanBtn" class="icon-action" title="Scan or enter barcode">🔎</button>
+    </div>
+    <div class="chip-row" id="sourceTabs">
+      <button class="chip active" data-src="all">All</button>
+      <button class="chip" data-src="recent">Recent</button>
+      <button class="chip" data-src="frequent">Frequent</button>
+      <button class="chip" data-src="mine">My Foods</button>
+      <button class="chip" data-src="recipes">Recipes</button>
+      <button class="chip" data-src="meals">Meals</button>
+    </div>
+    <label class="online-toggle">
+      <input type="checkbox" id="onlineToggle"> Also search Open Food Facts online
+      <span class="hint">— for packaged products, the 🔎 barcode lookup is the reliable route</span>
+    </label>
+    <div id="offStatus" class="off-status" hidden></div>
+    <div id="foodResults" class="result-list"></div>
+    <div class="sheet-foot">
+      <button id="quickAddBtn" class="secondary-btn">Quick add calories</button>
+      <button id="createFoodBtn" class="secondary-btn">Create food</button>
+      <button id="multiAddBtn" class="primary-btn" hidden>Add <span id="multiCount">0</span> selected</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Food detail sheet ===== -->
+<div id="detailSheet" class="sheet-overlay" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="detailName">Food</h3>
+      <button class="icon-btn sheet-close" data-close="detailSheet">&times;</button>
+    </div>
+    <div id="detailBrand" class="muted"></div>
+    <div class="detail-controls">
+      <label>Servings<input type="number" id="detailQty" value="1" min="0.05" step="0.25"></label>
+      <label>Serving size<select id="detailServing"></select></label>
+      <label>Meal<select id="detailMeal"></select></label>
+    </div>
+    <div class="mult-row">
+      <button class="mult" data-mult="0.5">0.5×</button>
+      <button class="mult" data-mult="1">1×</button>
+      <button class="mult" data-mult="2">2×</button>
+      <button class="mult" data-mult="3">3×</button>
+    </div>
+    <div id="detailFacts"></div>
+    <div class="sheet-foot">
+      <button id="detailAdd" class="primary-btn">Add to Diary</button>
+      <button id="detailBack" class="secondary-btn">Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Barcode sheet ===== -->
+<div id="barcodeSheet" class="sheet-overlay" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3>Barcode Lookup</h3>
+      <button class="icon-btn sheet-close" data-close="barcodeSheet">&times;</button>
+    </div>
+    <div id="scanArea" hidden><video id="scanVideo" playsinline muted></video></div>
+    <p id="scanNote" class="muted"></p>
+    <div class="search-row">
+      <input type="text" id="barcodeInput" inputmode="numeric" placeholder="Type the barcode number, e.g. 3017624010701">
+      <button id="barcodeGo" class="primary-btn">Look up</button>
+    </div>
+    <div id="barcodeResult" class="result-list"></div>
+  </div>
+</div>
+
+<!-- ===== Generic form sheet (quick add, create food, recipes, meals, measurements) ===== -->
+<div id="formSheet" class="sheet-overlay" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="formTitle">Form</h3>
+      <button class="icon-btn sheet-close" data-close="formSheet">&times;</button>
+    </div>
+    <div id="formBody"></div>
+  </div>
+</div>
+
+<div id="chartTip" class="chart-tip" hidden></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/off.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/instructions.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
